@@ -8,7 +8,7 @@
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>DS Statistics · Statistical Consulting for Research | Okanagan, BC</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <meta name="theme-color" content="#1e6f6b">
+  <meta name="theme-color" content="#2563eb">
   <link rel="apple-touch-icon" href="favicon.svg">
   <meta name="description" content="DS Statistics provides independent statistical consulting for researchers, graduate students, and research-driven organizations. Study design, the right test, and results explained clearly enough to write up and defend.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,15 +22,21 @@
   <header class="site-header">
     <nav class="nav container">
       <a href="#top" class="brand">DS Statistics <span class="brand-sub">· Statistical consulting</span></a>
-      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
-      <ul class="nav-links">
-        <li><a href="#help">How I help</a></li>
-        <li><a href="#services">What I do</a></li>
-        <li><a href="#work">Work</a></li>
-        <li><a href="#process">Process</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#contact" class="nav-cta">Contact</a></li>
-      </ul>
+      <div class="nav-right">
+        <ul class="nav-links">
+          <li><a href="#help">Find your test</a></li>
+          <li><a href="#services">What I do</a></li>
+          <li><a href="#work">Work</a></li>
+          <li><a href="#process">Process</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact" class="nav-cta">Contact</a></li>
+        </ul>
+        <button class="theme-toggle" type="button" aria-label="Toggle dark mode">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
+        <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+      </div>
     </nav>
   </header>
 
@@ -42,16 +48,11 @@
         <div class="hero-text">
           <p class="hero-kicker">Independent statistical consulting</p>
           <h1>Statistics you can <em>defend</em> in review, to a committee, or in the boardroom.</h1>
-          <p class="hero-sub">
-            Study design, the right test for your data, and results you can write up
-            and stand behind. For researchers, graduate students, survey agencies,
-            and research-driven organizations.
-          </p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="https://calendly.com/dhruv-dsstatistics/10" target="_blank" rel="noopener noreferrer">Book a free 10-min call</a>
             <a class="btn btn-ghost" href="#help">See how I help</a>
           </div>
-          <p class="hero-locator">Okanagan, BC&ensp;·&ensp;Working with researchers across Canada</p>
+          <p class="hero-locator">Okanagan, BC&ensp;·&ensp;Working with researchers, nonprofits, and organizations across Canada</p>
         </div>
 
         <!-- Live "your question -> the right method" rotator (built in main.js) -->
@@ -95,30 +96,14 @@
     <!-- ============ QUESTIONS I CAN HELP WITH (plain language) ============ -->
     <section id="help" class="section reveal">
       <div class="container">
-        <p class="section-kicker">In plain language</p>
-        <h2>Sounds like your situation?</h2>
+        <p class="section-kicker">Start here</p>
+        <h2>Find your test in 30 seconds</h2>
         <p class="section-lead">
-          You don't need to know the name of the test you need. If any of these sound
-          familiar, I can help.
+          You don't need to know the name of the test you need. Answer a couple of
+          quick questions and I'll point you to where I'd start.
         </p>
-        <div class="card-grid">
-          <div class="card quote-card"><p>"I ran a program and collected before/after surveys. <strong>Did it actually work?</strong>"</p></div>
-          <div class="card quote-card"><p>"My two groups look different. <strong>Is it real, or just chance?</strong>"</p></div>
-          <div class="card quote-card"><p>"A reviewer says my stats are wrong. <strong>How do I fix it?</strong>"</p></div>
-          <div class="card quote-card"><p>"I'm about to collect data. <strong>How many people do I need, and what do I ask?</strong>"</p></div>
-          <div class="card quote-card"><p>"My data is rating scales and isn't 'normal.' <strong>Which test is even allowed?</strong>"</p></div>
-          <div class="card quote-card"><p>"We sit on years of survey data. <strong>What is it actually telling us?</strong>"</p></div>
-        </div>
         <!-- Interactive: answer 2-3 questions, get the likely test (logic in main.js) -->
         <div class="test-finder">
-          <div class="tf-intro">
-            <p class="tf-kicker">Try it</p>
-            <h3>Find your test in 30 seconds</h3>
-            <p class="tf-sub">
-              Answer a couple of quick questions and I'll point you to the statistical
-              test your situation likely calls for.
-            </p>
-          </div>
           <div class="tf-stage" id="tf-stage" aria-live="polite"></div>
         </div>
 
@@ -134,19 +119,12 @@
       <div class="container">
         <p class="section-kicker">Services &amp; methods</p>
         <h2>What I do</h2>
+        <p class="section-lead">
+          Most analysts hand back numbers. I deliver tables, figures, and plain-language
+          interpretation you can act on and defend, in a manuscript, a board report, or
+          your next decision.
+        </p>
         <div class="service-list">
-          <div class="service featured">
-            <span class="service-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
-            </span>
-            <h3>Answers you can act on, and defend</h3>
-            <p>
-              Most analysts hand back numbers. I deliver the tables, figures, and
-              plain-language interpretation that say what your data actually means,
-              ready for a manuscript, a board report, or your next decision, and built
-              to hold up when someone pushes back.
-            </p>
-          </div>
           <div class="service">
             <span class="service-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
@@ -165,15 +143,8 @@
             <span class="service-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="10.5" x2="15.4" y2="6.5"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/></svg>
             </span>
-            <h3>SEM &amp; latent-variable analysis</h3>
-            <p>Measurement models, multi-group comparison, and relationships between constructs.</p>
-          </div>
-          <div class="service">
-            <span class="service-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
-            </span>
-            <h3>Psychometric &amp; scale analysis</h3>
-            <p>Reliability, validity, and how Likert/ordinal instruments behave across groups.</p>
+            <h3>SEM &amp; psychometric analysis</h3>
+            <p>Measurement models, reliability and validity, and how scales and constructs behave across groups.</p>
           </div>
           <div class="service">
             <span class="service-icon" aria-hidden="true">
@@ -281,16 +252,6 @@
           </article>
         </div>
 
-        <div class="experience-strip">
-          <h3>Earlier &amp; broader experience</h3>
-          <p>
-            Four years building data systems for BC healthcare: predictive and semantic
-            modeling, data analysis, executive dashboards, reporting automation that cut
-            multi-hour reports to minutes, and a live operations dashboard used during the
-            2023 wildfire response.
-          </p>
-          <p class="toolset">Python&ensp;·&ensp;R&ensp;·&ensp;SQL&ensp;·&ensp;Power&nbsp;BI</p>
-        </div>
       </div>
     </section>
 
@@ -331,10 +292,13 @@
         <h2>I'm Dhruv Shah.</h2>
         <p>
           A background in electrical engineering, a postgraduate diploma in data analytics,
-          and four years working with data in BC healthcare. I now consult independently
-          for researchers and research-driven organizations, bringing the same rigor to
-          studies, surveys, and evaluations.
+          and four years building data systems for BC healthcare: predictive modeling,
+          reporting automation that cut multi-hour reports to minutes, and a live
+          operations dashboard used during the 2023 wildfire response. I now consult
+          independently for researchers and research-driven organizations, bringing the
+          same rigor to studies, surveys, and evaluations.
         </p>
+        <p class="about-toolset">Python&ensp;·&ensp;R&ensp;·&ensp;SQL&ensp;·&ensp;Power&nbsp;BI</p>
         <div class="about-links">
           <a href="mailto:dhruv@dsstatistics.ca">Email</a>
           <span>·</span>
@@ -374,7 +338,7 @@
   <footer class="site-footer">
     <div class="container">
       <p>© <span id="year"></span> DS Statistics</p>
-      <p>Dhruv Shah · Okanagan, BC · Working with researchers across Canada</p>
+      <p>Dhruv Shah · Okanagan, BC · Working with researchers, nonprofits, and organizations across Canada</p>
     </div>
   </footer>
 
