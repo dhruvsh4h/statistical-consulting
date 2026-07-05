@@ -112,6 +112,38 @@
     if (el) el.textContent = new Date().getFullYear();
   }
 
+  // ---------- Dark mode ----------
+  function setupThemeToggle() {
+    var btn = document.querySelector(".theme-toggle");
+    var root = document.documentElement;
+
+    var stored = null;
+    try { stored = localStorage.getItem("theme"); } catch (e) { /* private mode */ }
+    var prefersDark = window.matchMedia &&
+      window.matchMedia("(prefers-color-scheme: dark)").matches;
+    var theme = (stored === "dark" || stored === "light") ? stored
+      : (prefersDark ? "dark" : "light");
+
+    function apply(t) {
+      if (t === "dark") root.setAttribute("data-theme", "dark");
+      else root.removeAttribute("data-theme");
+      if (btn) {
+        btn.setAttribute("aria-label",
+          t === "dark" ? "Switch to light mode" : "Switch to dark mode");
+      }
+    }
+
+    apply(theme);
+    if (!btn) return;
+
+    btn.addEventListener("click", function () {
+      root.classList.add("theme-anim");
+      theme = theme === "dark" ? "light" : "dark";
+      apply(theme);
+      try { localStorage.setItem("theme", theme); } catch (e) { /* ignore */ }
+    });
+  }
+
   // ---------- Hero "question -> method" rotator ----------
   function setupHeroDemo() {
     var host = document.querySelector(".hero-demo");
@@ -164,7 +196,8 @@
         { label: "Did something change after a program or treatment?", next: "pairedType" },
         { label: "Are separate groups different from each other?", next: "groupCount" },
         { label: "Does my questionnaire measure what it should?", result: "psych" },
-        { label: "What predicts an outcome?", next: "predictType" }
+        { label: "What predicts an outcome?", next: "predictType" },
+        { label: "A reviewer or committee pushed back on my analysis", result: "review" }
       ]
     },
     pairedType: {
@@ -240,6 +273,10 @@
     linear: {
       name: "Linear regression",
       why: "Models a numeric outcome. If the same people appear more than once, a mixed model handles that properly."
+    },
+    review: {
+      name: "A methods review and repair",
+      why: "I look at what was flagged, tell you honestly whether the critique is right, then either defend the original choice or redo it properly, with a response you can send back."
     }
   };
 
@@ -298,7 +335,7 @@
       clearStage();
 
       var box = el("div", "tf-fade");
-      box.appendChild(el("p", "tf-result-label", "The test I'd start with"));
+      box.appendChild(el("p", "tf-result-label", "Where I'd start"));
       box.appendChild(el("p", "tf-result-name", res.name));
       box.appendChild(el("p", "tf-result-why", res.why));
       box.appendChild(el("p", "tf-caveat",
@@ -351,6 +388,7 @@
     els.forEach(function (el) { io.observe(el); });
   }
 
+  setupThemeToggle();
   renderProjects();
   setupNav();
   setYear();
