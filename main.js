@@ -363,6 +363,53 @@
     showStep("start");
   }
 
+  // ---------- Pointer interaction (cursor glow + parallax + card spotlight) ----------
+  function setupPointerFX() {
+    var reduce = window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce || !window.matchMedia) return;
+    // skip on touch-only devices (no meaningful cursor)
+    if (window.matchMedia("(hover: none)").matches) return;
+
+    // Page-wide ambient glow that follows the cursor across every section.
+    var body = document.body;
+    window.addEventListener("mousemove", function (e) {
+      body.style.setProperty("--cx", e.clientX + "px");
+      body.style.setProperty("--cy", e.clientY + "px");
+      if (!body.classList.contains("cursor-active")) body.classList.add("cursor-active");
+    });
+    document.addEventListener("mouseleave", function () {
+      body.classList.remove("cursor-active");
+    });
+
+    // Hero: the dot texture drifts slightly against the cursor for depth.
+    var heroes = document.querySelectorAll(".hero, .page-hero");
+    heroes.forEach(function (hero) {
+      hero.addEventListener("mousemove", function (e) {
+        var r = hero.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width;
+        var y = (e.clientY - r.top) / r.height;
+        hero.style.setProperty("--par-x", ((x - 0.5) * -16).toFixed(1) + "px");
+        hero.style.setProperty("--par-y", ((y - 0.5) * -16).toFixed(1) + "px");
+      });
+      hero.addEventListener("mouseleave", function () {
+        hero.style.setProperty("--par-x", "0px");
+        hero.style.setProperty("--par-y", "0px");
+      });
+    });
+
+    // Cards: a soft highlight tracks the cursor within each card.
+    var cards = document.querySelectorAll(
+      ".service, .path-card, .info-card, .work-card, .testimonial");
+    cards.forEach(function (card) {
+      card.addEventListener("mousemove", function (e) {
+        var r = card.getBoundingClientRect();
+        card.style.setProperty("--mx", ((e.clientX - r.left) / r.width * 100).toFixed(1) + "%");
+        card.style.setProperty("--my", ((e.clientY - r.top) / r.height * 100).toFixed(1) + "%");
+      });
+    });
+  }
+
   // ---------- Scroll reveal ----------
   function setupReveal() {
     var els = document.querySelectorAll(".reveal");
@@ -394,5 +441,6 @@
   setYear();
   setupHeroDemo();
   setupTestFinder();
+  setupPointerFX();
   setupReveal();
 })();
