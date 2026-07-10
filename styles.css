@@ -621,6 +621,12 @@ html:not([data-theme="dark"]) .icon-sun { display: none; }
   margin-top: 24px;
 }
 
+/* A lone testimonial reads better centered than stretched full-width. */
+.testimonial-grid:has(.testimonial:only-child) {
+  grid-template-columns: minmax(0, 620px);
+  justify-content: center;
+}
+
 .testimonial {
   position: relative;
   margin: 0;
