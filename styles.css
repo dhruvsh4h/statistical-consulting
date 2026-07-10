@@ -670,6 +670,17 @@ html:not([data-theme="dark"]) .icon-sun { display: none; }
   gap: 2px;
 }
 .t-name { font-weight: 700; color: var(--ink); font-size: 0.95rem; }
+a.t-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  width: fit-content;
+  transition: color 0.15s ease;
+}
+a.t-name:hover { color: var(--accent-dark); }
+a.t-name:hover .t-name-text { text-decoration: underline; }
+.t-linkedin { width: 14px; height: 14px; color: var(--accent); flex-shrink: 0; }
 .t-role { color: var(--ink-soft); font-size: 0.86rem; }
 
 .tags {
