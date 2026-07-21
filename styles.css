@@ -168,6 +168,7 @@ html:not([data-theme="dark"]) .icon-sun { display: none; }
 /* ============ HERO ============ */
 .hero {
   position: relative;
+  overflow: hidden;
   padding: 40px 0 44px;
   background:
     radial-gradient(900px 480px at 88% -12%, var(--accent-soft) 0%, transparent 62%),
@@ -921,6 +922,7 @@ a.t-name:hover .t-name-text { text-decoration: underline; }
 /* ============ PAGE TEMPLATES (research / organizations) ============ */
 .page-hero {
   position: relative;
+  overflow: hidden;
   padding: 52px 0 44px;
   background:
     radial-gradient(900px 480px at 88% -12%, var(--accent-soft) 0%, transparent 62%),
@@ -1020,6 +1022,94 @@ a.t-name:hover .t-name-text { text-decoration: underline; }
   color: var(--ink-soft);
   font-size: 0.97rem;
   max-width: 720px;
+}
+
+/* link from a work card to its case study */
+.work-link {
+  display: inline-block;
+  margin-top: 14px;
+  color: var(--accent-dark);
+  font-weight: 600;
+  font-size: 0.92rem;
+  text-decoration: none;
+}
+.work-link:hover { text-decoration: underline; }
+
+/* ============ BLOG ============ */
+.blog-list { display: grid; gap: 20px; max-width: 760px; }
+.blog-card {
+  display: block;
+  text-decoration: none;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 26px 30px;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+.blog-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: var(--accent); }
+.blog-card-meta {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--accent-dark);
+  margin-bottom: 8px;
+}
+.blog-card h2 { font-size: 1.4rem; color: var(--ink); margin-bottom: 10px; }
+.blog-card > p { color: var(--ink-soft); font-size: 0.98rem; margin-bottom: 14px; }
+.blog-card .read-more { color: var(--accent-dark); font-weight: 600; font-size: 0.95rem; }
+
+/* article */
+.article .container { max-width: 720px; }
+.article-back { margin-bottom: 20px; }
+.article-back a, .read-more { text-decoration: none; }
+.article-back a:hover { text-decoration: underline; }
+.article-header { margin-bottom: 28px; }
+.article-header h1 { font-size: clamp(1.9rem, 4vw, 2.7rem); line-height: 1.15; margin-bottom: 14px; }
+.article-meta { color: var(--ink-soft); font-size: 0.92rem; }
+.article-meta span { opacity: 0.5; margin: 0 2px; }
+
+.article-body p { color: var(--ink); font-size: 1.08rem; line-height: 1.75; margin-bottom: 20px; }
+.article-body .article-lede { font-size: 1.25rem; line-height: 1.6; color: var(--ink-soft); }
+.article-body h2 {
+  font-size: 1.45rem;
+  line-height: 1.25;
+  margin: 40px 0 14px;
+  color: var(--ink);
+}
+.article-body ul, .article-body ol { margin: 0 0 20px 4px; padding-left: 22px; }
+.article-body li { color: var(--ink); font-size: 1.05rem; line-height: 1.65; margin-bottom: 10px; }
+.article-body a { color: var(--accent-dark); font-weight: 600; }
+.article-formula {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.15rem;
+  text-align: center;
+  color: var(--accent-dark);
+  background: var(--accent-soft);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+}
+
+.blog-figure {
+  margin: 30px 0;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px;
+  overflow-x: auto;
+}
+.blog-figure svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+.blog-figure figcaption { margin-top: 12px; font-size: 0.85rem; color: #5F5E5A; text-align: center; }
+
+.article-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+  margin-top: 40px;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
 }
 
 /* ============ POINTER INTERACTION ============ */
