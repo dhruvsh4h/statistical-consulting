@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com; connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com; base-uri 'self'; form-action 'self'; object-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <!-- Google Analytics (GA4) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-07TFSY6VMT"></script>
+  <script src="/analytics.js"></script>
+  <title>What structural equation modeling can do for your survey data | DS Statistics</title>
+  <meta name="description" content="A case study in structural equation modeling (SEM) for survey data: data screening, reliability, latent constructs, model fit, and separating direct from indirect (mediation) effects.">
+  <link rel="canonical" href="https://dsstatistics.ca/blog/sem-survey-case-study/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.png" sizes="256x256" type="image/png">
+  <link rel="apple-touch-icon" href="/favicon.png">
+  <meta name="theme-color" content="#2563eb">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "What structural equation modeling can do for your survey data: a case study",
+    "description": "A case study in structural equation modeling (SEM) for survey data: data screening, reliability, latent constructs, model fit, and separating direct from indirect (mediation) effects.",
+    "author": { "@type": "Person", "name": "Dhruv Shah", "url": "https://dsstatistics.ca/" },
+    "publisher": { "@type": "Organization", "name": "DS Statistics", "url": "https://dsstatistics.ca/" },
+    "datePublished": "2026-07-20",
+    "url": "https://dsstatistics.ca/blog/sem-survey-case-study/",
+    "mainEntityOfPage": "https://dsstatistics.ca/blog/sem-survey-case-study/"
+  }
+  </script>
+</head>
+<body>
+
+  <!-- ============ NAV ============ -->
+  <header class="site-header">
+    <nav class="nav container">
+      <a href="/" class="brand">DS Statistics <span class="brand-sub">· Statistical consulting</span></a>
+      <div class="nav-right">
+        <ul class="nav-links">
+          <li><a href="/#help">Get started</a></li>
+          <li><a href="/research-statistics/">Research</a></li>
+          <li><a href="/program-evaluation-bc/">Organizations</a></li>
+          <li><a href="/blog/" aria-current="page">Blog</a></li>
+          <li><a href="/#contact" class="nav-cta">Contact</a></li>
+        </ul>
+        <button class="theme-toggle" type="button" aria-label="Toggle dark mode">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
+        <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <article class="section article">
+      <div class="container">
+        <p class="article-back"><a href="/blog/">← All writing</a></p>
+
+        <header class="article-header">
+          <h1>What structural equation modeling can do for your survey data: a case study</h1>
+          <p class="article-meta">By Dhruv Shah · DS Statistics <span>·</span> <time datetime="2026-07-20">July 20, 2026</time></p>
+        </header>
+
+        <div class="article-body">
+          <p class="article-lede">
+            "Does X affect Y?" is a simple question. Most survey analyses stop there. Run a
+            correlation, report a p-value, done.
+          </p>
+
+          <p>
+            But the questions that actually matter usually go one level deeper. Here's a
+            hypothetical example I'll use throughout this article: does education improve
+            wellbeing? A correlation can tell you the two move together. It can't tell you
+            how. Maybe education raises a person's sense of control over their own life, and
+            that sense of control is what actually lifts wellbeing. In diagram terms:
+          </p>
+
+          <p class="article-formula">education (X) → sense of control (M) → wellbeing (Y)</p>
+
+          <p>
+            plus whatever direct effect of education remains on top of that pathway.
+          </p>
+
+          <p>
+            Testing that whole chain at once, including whether fuzzy concepts like "sense of
+            control" and "wellbeing" are even measured properly, is what structural equation
+            modeling (SEM) is built for. This article walks through a real project where I
+            used it. The education example is just for illustration, by the way. It's not the
+            client's study, and since client work at DS Statistics is confidential, I'll
+            describe the real project by method and process only.
+          </p>
+
+          <h2>The project</h2>
+          <p>
+            A graduate researcher came to me with survey data from a wellbeing study. Five
+            validated questionnaires plus a demographic form, 85 items in total, and one core
+            question their thesis depended on: was the relationship between a stressor and
+            wellbeing carried, at least in part, by an intermediate psychological process? In
+            statistical terms, a mediation question.
+          </p>
+          <p>
+            A mediation question with multiple validated scales is a textbook fit for SEM.
+            But before I could build any model, the data had to earn its place.
+          </p>
+
+          <h2>Step 1: Data cleaning, where the project is won or lost</h2>
+          <p>The raw dataset had 355 responses. The final sample had 214.</p>
+          <p>
+            Losing 40% of the data sounds alarming. It wasn't a problem, it was the job.
+            Online surveys collect a predictable amount of noise, and every noisy response
+            left in quietly distorts everything built on top of it. I screened for four
+            things:
+          </p>
+          <ul>
+            <li><strong>Missingness.</strong> Anyone missing more than 20% of items on the key measures was removed. A scale score built from half-answered questions isn't a measurement.</li>
+            <li><strong>Straight-lining.</strong> Answering "4" to every single question, including the reverse-worded ones, is a response pattern, not an opinion.</li>
+            <li><strong>Implausible completion times.</strong> You cannot read and answer an 85-item survey in two minutes.</li>
+            <li><strong>Failed attention checks.</strong> Items placed in the survey specifically to catch inattentive responding did their job.</li>
+          </ul>
+          <p>
+            The uncomfortable truth is that a beautiful model fit to contaminated data is
+            worse than no model at all. It produces confident, publishable, wrong conclusions.
+            If a consultant hands you results without telling you how the data was screened,
+            ask.
+          </p>
+
+          <h2>Step 2: Check that each scale actually measures something</h2>
+          <p>
+            Before a scale goes into a model, it should show internal consistency. In plain
+            terms: the items that are supposed to measure one thing should behave like they
+            measure one thing. The standard check is Cronbach's alpha.
+          </p>
+          <p>
+            Every scale in this project cleared the conventional threshold comfortably. All
+            alphas were above .83, several above .90. That mattered for two reasons. It
+            confirmed the validated instruments were performing as designed in this sample,
+            and it meant the latent constructs in the model (more on those in a moment) would
+            sit on solid measurement.
+          </p>
+          <p>
+            When alpha comes back low, that's not a formality to bury in a footnote. It's a
+            stop sign. Results downstream of a bad scale can't be trusted until you understand
+            the measurement problem.
+          </p>
+
+          <h2>Step 3: Model latent constructs, not sum scores</h2>
+          <p>
+            The usual shortcut in survey analysis is to add up a scale's items into a single
+            score and correlate the scores. It works, roughly. But it makes a strong hidden
+            assumption: that every item measures the construct equally well, with no error.
+          </p>
+          <p>
+            SEM does something better. Each concept in the model is treated as a latent
+            variable, an underlying quantity that the individual survey items each imperfectly
+            reflect. The model estimates how strongly each item loads on its construct and
+            separates true construct variance from measurement noise.
+          </p>
+          <p>
+            Back to the running example. "Wellbeing" isn't something you can read off a single
+            question. Ask people to rate their wellbeing from 1 to 10 and every respondent
+            will interpret it differently. A validated scale instead asks several items ("I am
+            satisfied with my life," "my mood is generally positive," "my life has a sense of
+            purpose"), and wellbeing enters the model as the latent construct those items
+            jointly reflect. Same logic for sense of control: items about daily control,
+            having choices, confidence in handling problems. Even education can work this way,
+            reflected by years of schooling, highest degree, and further training.
+          </p>
+
+          <figure class="blog-figure">
+            <svg width="800" height="470" viewBox="0 0 800 470" xmlns="http://www.w3.org/2000/svg" role="img">
+              <title>SEM path diagram: education, sense of control, wellbeing</title>
+              <desc>Structural equation model showing education (X) affecting wellbeing (Y) directly and indirectly through sense of control (M). Ovals are latent constructs; rectangles are observed survey items.</desc>
+              <defs>
+                <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M2 1L8 5L2 9" fill="none" stroke="#5F5E5A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </marker>
+              </defs>
+              <g font-family="Helvetica, Arial, sans-serif">
+                <rect x="262" y="20" width="88" height="30" rx="4" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.75"/>
+                <rect x="356" y="20" width="88" height="30" rx="4" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.75"/>
+                <rect x="450" y="20" width="88" height="30" rx="4" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.75"/>
+                <text x="306" y="39" font-size="12" fill="#444441" text-anchor="middle">control</text>
+                <text x="400" y="39" font-size="12" fill="#444441" text-anchor="middle">choices</text>
+                <text x="494" y="39" font-size="12" fill="#444441" text-anchor="middle">confidence</text>
+                <line x1="330" y1="112" x2="309" y2="54" stroke="#5F5E5A" stroke-width="1" marker-end="url(#arr)"/>
+                <line x1="400" y1="102" x2="400" y2="54" stroke="#5F5E5A" stroke-width="1" marker-end="url(#arr)"/>
+                <line x1="470" y1="112" x2="491" y2="54" stroke="#5F5E5A" stroke-width="1" marker-end="url(#arr)"/>
+                <ellipse cx="400" cy="140" rx="112" ry="38" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1"/>
+                <text x="400" y="145" font-size="15" font-weight="bold" fill="#085041" text-anchor="middle">Sense of control (M)</text>
+                <ellipse cx="150" cy="290" rx="100" ry="38" fill="#EEEDFE" stroke="#534AB7" stroke-width="1"/>
+                <text x="150" y="295" font-size="15" font-weight="bold" fill="#3C3489" text-anchor="middle">Education (X)</text>
+                <ellipse cx="650" cy="290" rx="100" ry="38" fill="#EEEDFE" stroke="#534AB7" stroke-width="1"/>
+                <text x="650" y="295" font-size="15" font-weight="bold" fill="#3C3489" text-anchor="middle">Wellbeing (Y)</text>
+                <line x1="216" y1="258" x2="322" y2="172" stroke="#5F5E5A" stroke-width="1.25" marker-end="url(#arr)"/>
+                <text x="246" y="204" font-size="13" font-style="italic" fill="#444441" text-anchor="middle">a</text>
+                <line x1="478" y1="172" x2="584" y2="258" stroke="#5F5E5A" stroke-width="1.25" marker-end="url(#arr)"/>
+                <text x="556" y="204" font-size="13" font-style="italic" fill="#444441" text-anchor="middle">b</text>
+                <line x1="252" y1="290" x2="544" y2="290" stroke="#5F5E5A" stroke-width="1.25" marker-end="url(#arr)"/>
+                <text x="400" y="278" font-size="12" fill="#444441" text-anchor="middle">c&#8242; direct effect</text>
+                <line x1="105" y1="322" x2="66" y2="376" stroke="#5F5E5A" stroke-width="1" marker-end="url(#arr)"/>
+                <line x1="150" y1="328" x2="150" y2="376" stroke="#5F5E5A" stroke-width="1" marker-end="url(#arr)"/>
+                <line x1="195" y1="322" x2="234" y2="376" stroke="#5F5E5A" stroke-width="1" marker-end="url(#arr)"/>
+                <rect x="18" y="380" width="84" height="30" rx="4" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.75"/>
+                <rect x="108" y="380" width="84" height="30" rx="4" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.75"/>
+                <rect x="198" y="380" width="84" height="30" rx="4" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.75"/>
+                <text x="60" y="399" font-size="12" fill="#444441" text-anchor="middle">years</text>
+                <text x="150" y="399" font-size="12" fill="#444441" text-anchor="middle">degree</text>
+                <text x="240" y="399" font-size="12" fill="#444441" text-anchor="middle">training</text>
+                <line x1="605" y1="322" x2="566" y2="376" stroke="#5F5E5A" stroke-width="1" marker-end="url(#arr)"/>
+                <line x1="650" y1="328" x2="650" y2="376" stroke="#5F5E5A" stroke-width="1" marker-end="url(#arr)"/>
+                <line x1="695" y1="322" x2="734" y2="376" stroke="#5F5E5A" stroke-width="1" marker-end="url(#arr)"/>
+                <rect x="518" y="380" width="84" height="30" rx="4" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.75"/>
+                <rect x="608" y="380" width="84" height="30" rx="4" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.75"/>
+                <rect x="698" y="380" width="84" height="30" rx="4" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.75"/>
+                <text x="560" y="399" font-size="12" fill="#444441" text-anchor="middle">satisfied</text>
+                <text x="650" y="399" font-size="12" fill="#444441" text-anchor="middle">positive</text>
+                <text x="740" y="399" font-size="12" fill="#444441" text-anchor="middle">purpose</text>
+                <text x="400" y="448" font-size="12" fill="#5F5E5A" text-anchor="middle">Ovals = latent constructs &#183; rectangles = observed survey items &#183; indirect effect = a &#215; b</text>
+              </g>
+            </svg>
+            <figcaption>The measurement and path structure of a simple mediation model in SEM.</figcaption>
+          </figure>
+
+          <p>
+            The practical payoff: the relationships you actually care about (does X affect Y
+            through M?) are estimated between the constructs themselves, the ovals in the
+            diagram, not between error-contaminated sum scores. The effects are cleaner and
+            the whole measurement structure is testable instead of assumed.
+          </p>
+
+          <h2>Step 4: Test the model, and let it fail if it should</h2>
+          <p>
+            A hypothesized model is a claim about how the data should be structured, and SEM
+            makes that claim testable. I evaluated fit against the full set of standard
+            indices: chi-square, RMSEA, CFI and TLI, with AIC and BIC used to compare
+            competing model structures against each other.
+          </p>
+          <p>Two things are worth underlining here.</p>
+          <p>
+            First, competing models. The project tested more than one theoretically plausible
+            structure and compared them formally, rather than fitting a single model and
+            declaring victory. When a committee member or reviewer asks "why this model and
+            not that one?", the answer exists in the analysis, with numbers attached.
+          </p>
+          <p>
+            Second, no cherry-picking. I judged fit across the full set of indices, not
+            whichever one happened to look friendly. Any model can be made to look good if you
+            only report its best statistic.
+          </p>
+
+          <h2>Step 5: Separate direct from indirect effects</h2>
+          <p>
+            The heart of a mediation analysis is splitting the total relationship between the
+            predictor and the outcome into two parts:
+          </p>
+          <ul>
+            <li>an <strong>indirect effect</strong>, the pathway that runs through the mediator, and</li>
+            <li>a <strong>direct effect</strong>, whatever relationship remains after accounting for that pathway.</li>
+          </ul>
+          <p>
+            In the running example, the indirect effect is education → sense of control →
+            wellbeing (the a × b path in the diagram). The direct effect (c′) is whatever link
+            between education and wellbeing remains after that pathway is accounted for. Maybe
+            it operates through income, or social status, or something the model doesn't
+            include. If the indirect effect is significant and the direct effect shrinks but
+            survives, sense of control partially mediates the relationship. If the direct
+            effect disappears entirely, the mediation is complete and education's benefit runs
+            wholly through control.
+          </p>
+          <p>
+            Estimating both, with confidence intervals on the indirect effect, is what lets a
+            researcher say precisely which mechanisms carry a relationship. And just as
+            importantly, which hypothesized mechanisms the data does not support.
+          </p>
+          <p>
+            That last part deserves its own paragraph. In this project, as in most honest
+            analyses, some hypothesized pathways held up and others didn't. That's a good
+            outcome. The point of the analysis is to find out what the data actually says, and
+            a thesis defense goes far better when the candidate can explain a null result than
+            when every result is suspiciously convenient.
+          </p>
+
+          <h2>The deliverable</h2>
+          <p>
+            The final output was a write-up-ready quantitative analysis the researcher could
+            take straight into their thesis: cleaned data with documented exclusion criteria,
+            reliability results for every scale, model fit statistics with comparisons, and
+            effect estimates with the reasoning behind every decision. Defensible in front of
+            a committee.
+          </p>
+          <p>
+            That last phrase is the real deliverable. Numbers are easy to produce. Numbers you
+            can defend under questioning are the product.
+          </p>
+
+          <h2>Is SEM the right tool for your data?</h2>
+          <p>SEM tends to be the right tool when three things are true:</p>
+          <ol>
+            <li>You measure concepts with multiple survey items (validated scales, questionnaires)</li>
+            <li>You have a "why" or "through what" question, not just a "whether" question</li>
+            <li>You want the whole chain tested at once, rather than one correlation at a time</li>
+          </ol>
+          <p>
+            That describes a lot of real-world work: program evaluations that need to show
+            funders how an intervention works, workplace health studies untangling workload,
+            burnout, and turnover, clinical research separating a treatment's direct effects
+            from its side benefits, and graduate research of exactly the kind described here.
+          </p>
+          <p>
+            DS Statistics provides survey design and statistical analysis for researchers,
+            nonprofits, and health organizations across BC. If your survey data has a "why"
+            question buried in it, <a href="/#contact">get in touch</a>.
+          </p>
+        </div>
+
+        <div class="article-cta">
+          <a class="btn btn-primary" href="https://calendly.com/dhruv-dsstatistics/10" target="_blank" rel="noopener noreferrer">Book a free 10-min call</a>
+          <a class="btn btn-ghost" href="/blog/">← More writing</a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="year"></span> DS Statistics</p>
+      <p>Dhruv Shah · Okanagan, BC · Working with researchers, nonprofits, and organizations across Canada</p>
+    </div>
+  </footer>
+
+  <script src="/main.js"></script>
+</body>
+</html>
